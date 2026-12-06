@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today</title>
+<style>
+:root{--ink:#1c1c22;--mute:#8a8a96;--glass:rgba(138,138,150,.12);--line:rgba(138,138,150,.28);
+--g1:#3d5bff;--g2:#7a5cff;--g3:#ff3b2f;--g4:#ff7a1a;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--ink:#ececf1;--glass:rgba(160,160,175,.12)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;color:var(--ink);font:14px/1.35 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Inter,Arial,sans-serif;overflow:hidden}
+.w{position:relative;padding:18px 18px 16px;min-height:100vh;isolation:isolate}
+.orb{position:absolute;border-radius:50%;filter:blur(16px);z-index:-1;opacity:.75}
+.o1{width:190px;height:190px;right:-60px;top:-70px;background:radial-gradient(circle at 35% 35%,#ffb21e,#ff7a1a 35%,#ff3b2f 60%,#ff3d8b 80%,transparent 72%)}
+.o2{right:30px;top:60px;width:130px;height:130px;background:radial-gradient(circle at 60% 60%,#7fb2ff,#3d5bff 40%,#7a5cff 65%,transparent 72%);opacity:.7}
+.top{display:flex;justify-content:space-between;font:11px var(--mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.hello{margin-top:10px;font-size:15px;color:var(--mute)}
+.hello b{color:var(--ink);font-weight:600;outline:none;border-bottom:1px dashed var(--line);cursor:text}
+.clock{font:600 64px/1 'Space Grotesk',-apple-system,'Helvetica Neue',Arial,sans-serif;letter-spacing:-.04em;margin:6px 0 2px;
+background:linear-gradient(90deg,var(--g1),var(--g2) 35%,var(--g3) 70%,var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer;user-select:none;display:inline-block}
+.clock small{font-size:20px;letter-spacing:0;margin-left:4px}
+.date{font:12px var(--mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin:14px 0 4px;font:11px var(--mono);color:var(--mute);letter-spacing:.08em}
+.bar{height:6px;border-radius:9px;background:var(--glass);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4));background-size:300px 100%}
+.card{margin-top:12px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:12px 14px;backdrop-filter:blur(10px)}
+.h{display:flex;justify-content:space-between;align-items:center;font:600 11px var(--mono);letter-spacing:.16em;color:var(--mute);text-transform:uppercase;margin-bottom:6px}
+input[type=text]{width:100%;border:0;background:transparent;color:var(--ink);font:500 15px inherit;font-family:inherit;outline:none;padding:3px 0}
+input::placeholder{color:var(--mute);opacity:.8}
+.pri{display:flex;align-items:center;gap:9px;padding:3px 0}
+.pri input[type=checkbox]{appearance:none;width:18px;height:18px;flex:none;border-radius:50%;border:1.6px solid var(--line);cursor:pointer;position:relative;transition:.2s}
+.pri input[type=checkbox]:checked{border:0;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ffb21e 30%,#ff3b2f 70%,#7a5cff)}
+.pri input[type=checkbox]:checked+input{text-decoration:line-through;color:var(--mute)}
+.water{display:flex;gap:6px;flex-wrap:wrap}
+.water button{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;transition:.2s}
+.water button.on{border:0;background:radial-gradient(circle at 35% 30%,#fff 0 10%,#7fb2ff 30%,#3d5bff 70%,#7a5cff)}
+.row{display:flex;gap:10px}.row .card{flex:1}
+.timer{font:600 26px var(--mono);letter-spacing:-.02em}
+.btns{display:flex;gap:6px;margin-top:6px}
+.btns button{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:5px 0;font:600 11px var(--mono);letter-spacing:.1em;cursor:pointer}
+.btns button.go{border:0;color:#fff;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+.quote{margin-top:12px;font:12px var(--mono);color:var(--mute);letter-spacing:.04em;display:flex;gap:8px}
+.quote:before{content:"+";font-size:14px}
+</style></head><body>
+<div class="w">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="top"><span id="dow">—</span><span>( TODAY )</span></div>
+  <div class="hello"><span id="greet">Good day</span>, <b id="name" contenteditable="true" spellcheck="false">your name</b></div>
+  <div class="clock" id="clock" title="Click for 12h / 24h">--:--</div>
+  <div class="date" id="date">—</div>
+  <div class="bars">
+    <span>DAY</span><div class="bar"><i id="bd"></i></div><span id="pd">0%</span>
+    <span>WEEK</span><div class="bar"><i id="bw"></i></div><span id="pw">0%</span>
+    <span>YEAR</span><div class="bar"><i id="by"></i></div><span id="py">0%</span>
+  </div>
+  <div class="card"><div class="h"><span>Intention</span><span>01</span></div>
+    <input type="text" id="int" placeholder="Today I want to feel…"></div>
+  <div class="card"><div class="h"><span>Top 3</span><span id="cnt">0/3</span></div>
+    <div class="pri"><input type="checkbox" id="c0"><input type="text" id="t0" placeholder="Most important thing"></div>
+    <div class="pri"><input type="checkbox" id="c1"><input type="text" id="t1" placeholder="Second"></div>
+    <div class="pri"><input type="checkbox" id="c2"><input type="text" id="t2" placeholder="Third"></div></div>
+  <div class="row">
+    <div class="card"><div class="h"><span>Water</span><span id="wc">0/8</span></div><div class="water" id="water"></div></div>
+    <div class="card"><div class="h"><span>Focus</span><span>25:00</span></div>
+      <div class="timer" id="tm">25:00</div>
+      <div class="btns"><button class="go" id="ts">START</button><button id="tr">RESET</button></div></div>
+  </div>
+  <div class="quote" id="q"></div>
+</div>
+<script>
+(function(){
+var S={};function load(){try{S=JSON.parse(localStorage.getItem('ulp-today')||'{}')}catch(e){S={}}}
+function save(){try{localStorage.setItem('ulp-today',JSON.stringify(S))}catch(e){}}
+load();
+var $=function(i){return document.getElementById(i)};
+var now=new Date(),key=now.toDateString();
+if(S.day!==key){S.day=key;S.int='';S.t=['','',''];S.c=[false,false,false];S.w=0;save()}
+if(S.name)$('name').textContent=S.name;
+$('name').addEventListener('input',function(){S.name=this.textContent.trim();save()});
+$('name').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur()}});
+$('int').value=S.int||'';$('int').addEventListener('input',function(){S.int=this.value;save()});
+for(var i=0;i<3;i++)(function(i){var t=$('t'+i),c=$('c'+i);t.value=(S.t&&S.t[i])||'';c.checked=!!(S.c&&S.c[i]);
+ t.addEventListener('input',function(){S.t[i]=t.value;save()});c.addEventListener('change',function(){S.c[i]=c.checked;save();count()})})(i);
+function count(){$('cnt').textContent=S.c.filter(Boolean).length+'/3'}count();
+var W=$('water');for(var k=0;k<8;k++)(function(k){var b=document.createElement('button');b.title='Glass '+(k+1);
+ b.onclick=function(){S.w=(S.w===k+1)?k:k+1;save();water()};W.appendChild(b)})(k);
+function water(){var bs=W.children;for(var k=0;k<8;k++)bs[k].className=k<S.w?'on':'';$('wc').textContent=S.w+'/8'}water();
+var h24=!!S.h24;$('clock').onclick=function(){h24=!h24;S.h24=h24;save();tick()};
+var D=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'],M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function pad(n){return(n<10?'0':'')+n}
+function tick(){var d=new Date(),h=d.getHours(),m=d.getMinutes(),ap='';
+ if(!h24){ap=h<12?'AM':'PM';h=h%12||12}
+ $('clock').innerHTML=(h24?pad(h):h)+':'+pad(m)+(ap?'<small>'+ap+'</small>':'');
+ $('dow').textContent=D[d.getDay()];$('date').textContent=M[d.getMonth()]+' '+d.getDate()+' · '+d.getFullYear();
+ var hr=d.getHours();$('greet').textContent=hr<5?'Good night':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+ var sec=hr*3600+m*60+d.getSeconds(),pd=sec/864,pw=(d.getDay()*86400+sec)/6048,
+ y0=new Date(d.getFullYear(),0,1),y1=new Date(d.getFullYear()+1,0,1),py=(d-y0)/(y1-y0)*100;
+ [['d',pd],['w',pw],['y',py]].forEach(function(p){$('b'+p[0]).style.width=p[1].toFixed(1)+'%';$('p'+p[0]).textContent=Math.floor(p[1])+'%'})}
+tick();setInterval(tick,15000);
+var left=1500,run=null;function show(){$('tm').textContent=pad(Math.floor(left/60))+':'+pad(left%60)}
+$('ts').onclick=function(){if(run){clearInterval(run);run=null;this.textContent='START'}else{this.textContent='PAUSE';run=setInterval(function(){left--;show();if(left<=0){clearInterval(run);run=null;left=1500;$('ts').textContent='START';show();$('tm').textContent='DONE ✓'}},1000)}};
+$('tr').onclick=function(){clearInterval(run);run=null;left=1500;$('ts').textContent='START';show()};
+var Q=['Small steps, every day.','Done is better than perfect.','Protect your energy.','One thing at a time.','You are allowed to rest.','Progress, not pressure.','Make today count.'];
+$('q').textContent=Q[now.getDay()];
+})();
+</script>
+</body></html>
