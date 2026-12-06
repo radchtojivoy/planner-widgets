@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today</title>
+<style>
+@font-face{font-family:"UB";src:url(data:font/woff2;base64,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) format("woff2");font-weight:800}
+:root{--ink:#0F0F0F;--cream:#FCE3D2;--pink:#EDB2F0;--orange:#F58A1F;--red:#F2561D;--green:#1C7A3D;--blue:#2B4BA6;--sky:#2E8FDB;--yellow:#F6B731}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased}
+.card{position:relative;height:100%;min-height:380px;background:var(--ink);border-radius:26px;overflow:hidden;padding:clamp(16px,5vw,26px);display:flex;flex-direction:column;gap:clamp(10px,2.6vh,16px)}
+.deco{position:absolute;inset:0;pointer-events:none}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:11px;letter-spacing:.18em;padding:6px 12px 6px 10px;border-radius:99px}
+.hello{position:relative;font-size:clamp(14px,4vw,17px);font-weight:500;opacity:.92;line-height:1.3}
+.hello b{font-weight:700;color:var(--pink);cursor:text;border-bottom:1.5px dashed rgba(237,178,240,.5);outline:none}
+.clock{position:relative;display:flex;align-items:flex-start;gap:8px;cursor:pointer;user-select:none;width:max-content}
+.time{font-family:"UB",sans-serif;font-weight:800;font-size:clamp(46px,17vw,76px);line-height:.95;letter-spacing:-.03em}
+.ampm{margin-top:8px;font-weight:700;font-size:12px;letter-spacing:.14em;background:var(--orange);color:var(--ink);padding:4px 8px;border-radius:8px}
+.date{position:relative;font-size:clamp(13px,3.8vw,16px);font-weight:700;letter-spacing:.02em}
+.date span{opacity:.6;font-weight:500}
+.week{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.d{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.12em;opacity:.55}
+.d .n{width:100%;max-width:36px;aspect-ratio:1;border-radius:12px;display:grid;place-items:center;border:1.5px solid rgba(252,227,210,.35);font-size:13px;letter-spacing:0;font-weight:700}
+.d.past{opacity:.35}
+.d.today{opacity:1}
+.d.today .n{background:var(--yellow);border-color:var(--yellow);color:var(--ink);border-radius:50%}
+.intent{position:relative;border:1.5px dashed rgba(252,227,210,.3);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.ik{font-size:10px;font-weight:700;letter-spacing:.16em;background:var(--green);color:var(--cream);padding:4px 8px;border-radius:7px;flex:none}
+#intent{flex:1;min-width:0;font-weight:800;font-size:15px;outline:none;color:var(--yellow);overflow-wrap:anywhere}
+#intent:empty:before{content:attr(data-ph);font-weight:500;font-size:13px;color:rgba(252,227,210,.45)}
+.bars{position:relative;display:grid;gap:10px;margin-top:auto}
+.bar .lbl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.12em;margin-bottom:6px}
+.bar .lbl span:last-child{opacity:.7}
+.track{height:10px;border-radius:99px;background:rgba(252,227,210,.12);overflow:hidden}
+.fill{height:100%;border-radius:99px}
+.quote{position:relative;font-size:clamp(12px,3.6vw,14px);line-height:1.45;font-weight:500;opacity:.85;border-left:3px solid var(--pink);padding-left:10px}
+</style>
+</head>
+<body>
+<div class="card">
+  <svg class="deco" viewBox="0 0 400 500" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <path d="M300,-10 Q330,120 405,150 L405,-10 Z" fill="#EDB2F0"/>
+    <path d="M318,40 C340,10 372,30 360,58 S380,98 404,84" fill="none" stroke="#FCE3D2" stroke-width="14" stroke-linecap="round"/>
+    <path d="M250,44 Q253,53 262,56 Q253,59 250,68 Q247,59 238,56 Q247,53 250,44Z" fill="#F6B731"/>
+    <circle cx="372" cy="176" r="14" fill="none" stroke="#FCE3D2" stroke-width="1.6" stroke-dasharray="4.5 4.5"/>
+    <path d="M385,232 L405,222 L405,252 Z" fill="#2E8FDB"/>
+  </svg>
+  <div class="top"><span class="chip">&#10022; TODAY</span></div>
+  <p class="hello"><span id="greet">Good day</span>, <b id="name" contenteditable="true" spellcheck="false" title="Click to type your name">you</b></p>
+  <div class="clock" id="clock" title="Click to switch 12h / 24h">
+    <div class="time" id="time">9:41</div><div class="ampm" id="ampm">AM</div>
+  </div>
+  <p class="date" id="date">Today</p>
+  <div class="week" id="week"></div>
+  <div class="intent"><span class="ik">INTENTION</span><div id="intent" contenteditable="true" spellcheck="false" data-ph="Type one word for today..."></div></div>
+  <div class="bars">
+    <div class="bar"><div class="lbl"><span>DAY</span><span id="dayp">0%</span></div><div class="track"><div class="fill" id="dayf" style="background:#F58A1F;width:0"></div></div></div>
+    <div class="bar"><div class="lbl"><span>MONTH</span><span id="monp">0%</span></div><div class="track"><div class="fill" id="monf" style="background:#EDB2F0;width:0"></div></div></div>
+    <div class="bar"><div class="lbl"><span id="yrl">YEAR</span><span id="yrp">0%</span></div><div class="track"><div class="fill" id="yrf" style="background:#1C7A3D;width:0"></div></div></div>
+  </div>
+  <p class="quote" id="quote"></p>
+</div>
+<script>
+(function(){
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+             set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var Q=["Small steps still move you forward.","You don't have to do it all today. Just the next thing.",
+    "Progress over perfection, always.","Protect your energy like it's rent money.","Done is the new perfect.",
+    "Rest is part of the plan.","Make it simple, make it fun, make it happen.","Your future self is cheering you on.",
+    "One focused hour beats five scattered ones.","Be the main character of your to-do list.",
+    "Bright mind, clear plan, good day.","Hydrate, then dominate.","A messy start is still a start.",
+    "Celebrate the tiny wins out loud."];
+  var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var $=function(id){return document.getElementById(id)};
+  var h24=store.get("dlos_24h")==="1";
+  var nm=store.get("dlos_name"); if(nm) $("name").textContent=nm;
+  $("name").addEventListener("input",function(){store.set("dlos_name",this.textContent.trim()||"you")});
+  $("name").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();this.blur()}});
+  var it=store.get("dlos_intent_"+new Date().toDateString()); if(it) $("intent").textContent=it;
+  $("intent").addEventListener("input",function(){store.set("dlos_intent_"+new Date().toDateString(),this.textContent.trim())});
+  $("intent").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();this.blur()}});
+  $("clock").addEventListener("click",function(){h24=!h24;store.set("dlos_24h",h24?"1":"0");tick()});
+  var lastDay=-1;
+  function pct(a,b){return Math.max(0,Math.min(100,Math.round(a/b*100)))}
+  function tick(){
+    var n=new Date(),H=n.getHours(),M=n.getMinutes();
+    var hh=h24?String(H).padStart(2,"0"):String(H%12||12);
+    $("time").textContent=hh+":"+String(M).padStart(2,"0");
+    $("ampm").style.display=h24?"none":"block"; $("ampm").textContent=H<12?"AM":"PM";
+    $("greet").textContent=H<5?"Still up":H<12?"Good morning":H<17?"Good afternoon":H<22?"Good evening":"Sweet dreams";
+    var dayMs=(H*3600+M*60+n.getSeconds())/864;
+    var dp=Math.round(dayMs); $("dayp").textContent=dp+"%"; $("dayf").style.width=dp+"%";
+    var dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
+    var mp=pct(n.getDate()-1+dayMs/100,dim); $("monp").textContent=mp+"%"; $("monf").style.width=mp+"%";
+    var y0=new Date(n.getFullYear(),0,1),y1=new Date(n.getFullYear()+1,0,1);
+    var yp=pct(n-y0,y1-y0); $("yrl").textContent=n.getFullYear(); $("yrp").textContent=yp+"%"; $("yrf").style.width=yp+"%";
+    if(n.getDate()!==lastDay){
+      lastDay=n.getDate();
+      $("date").innerHTML=DAYS[n.getDay()]+" <span>&middot; "+MON[n.getMonth()]+" "+n.getDate()+"</span>";
+      var w=$("week"); w.innerHTML="";
+      var s=new Date(n); s.setDate(n.getDate()-n.getDay());
+      for(var i=0;i<7;i++){
+        var d=new Date(s); d.setDate(s.getDate()+i);
+        var el=document.createElement("div");
+        el.className="d"+(i===n.getDay()?" today":(i<n.getDay()?" past":""));
+        el.innerHTML="<span>"+"SMTWTFS"[i]+"</span><span class='n'>"+d.getDate()+"</span>";
+        w.appendChild(el);
+      }
+      var doy=Math.floor((n-y0)/864e5);
+      $("quote").textContent=Q[doy%Q.length];
+    }
+  }
+  tick(); setInterval(tick,10000);
+})();
+</script>
+</body>
+</html>
