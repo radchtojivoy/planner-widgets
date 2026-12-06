@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16141c;--cream:#faf4e6;--pink:#ff4fa3;--yellow:#ffc81e;--blue:#28aaeb;--orange:#ff781e;--teal:#14a5aa;--lime:#96c81e;--lilac:#b4a5eb;--red:#eb282d;--mint:#50dcc8;
+--txt:#16141c;--sub:#6b6875}
+html,body{background:#ffffff}
+@media (prefers-color-scheme:dark){:root{--txt:#f4f1ea;--sub:#a8a3b3}html,body{background:#191919}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;color:var(--ink);font-family:'Space Grotesk',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:10px 8px 14px}
+.disp{font-family:'Bowlby One','Arial Black',Impact,sans-serif;font-weight:400}
+.card{position:relative;border-radius:22px;padding:12px 14px;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.tag{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+.tag b{background:var(--ink);color:var(--yellow);border-radius:99px;padding:2px 8px;letter-spacing:.06em}
+/* hero */
+.hero{background:var(--ink);color:var(--cream);transform:rotate(-.6deg);overflow:hidden}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.day{font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--yellow)}
+.hi{font-size:15px;margin-top:3px}
+.hi #name{border-bottom:2px dashed var(--pink);outline:none;min-width:60px;display:inline-block;color:var(--pink);font-weight:700}
+.hi #name:empty:before{content:'your name';color:#8f8a9a}
+.clock{cursor:pointer;font-size:54px;line-height:1;margin-top:6px;letter-spacing:-.01em}
+.clock .l{display:inline-block}
+.clock small{font-size:18px;color:var(--yellow);margin-left:4px}
+.date{font-size:11px;letter-spacing:.18em;font-weight:700;color:#cfcad8;margin-top:4px}
+.stick{display:flex;gap:4px;flex:none}
+.stick i{width:30px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--ink);font-family:'Bowlby One',sans-serif;font-size:15px;border:2px solid #fff}
+.bars{margin-top:10px;display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:44px 1fr 36px;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.12em}
+.track{height:10px;border-radius:9px;background:#3a3644;overflow:hidden}
+.fill{height:100%;border-radius:9px;background:repeating-linear-gradient(90deg,var(--pink) 0 18%,var(--yellow) 18% 36%,var(--blue) 36% 54%,var(--lime) 54% 72%,var(--orange) 72% 90%,var(--lilac) 90% 100%);background-size:240px 100%}
+.bar .v{text-align:right}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.full{grid-column:1/-1}
+.grid>*{min-width:0}
+.todo input{min-width:0}
+.intent{background:var(--yellow);transform:rotate(.5deg)}
+.top3{background:var(--pink);transform:rotate(-.4deg)}
+.water{background:var(--blue)}
+.focus{background:var(--lime);transform:rotate(.6deg)}
+input.t{width:100%;border:0;background:rgba(255,255,255,.55);border-radius:12px;padding:9px 11px;font:inherit;font-size:14px;color:var(--ink);outline:none}
+input.t::placeholder{color:rgba(22,20,28,.55)}
+input.t:focus{background:rgba(255,255,255,.8)}
+.todo{display:flex;align-items:center;gap:8px;margin-top:6px}
+.todo:first-of-type{margin-top:0}
+.chk{flex:none;width:24px;height:24px;border-radius:8px;border:2.5px solid var(--ink);background:var(--cream);cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.chk.on{background:var(--ink);color:var(--yellow)}
+.todo.done input{text-decoration:line-through;opacity:.6}
+.glasses{display:flex;flex-wrap:wrap;gap:6px}
+.gl{width:26px;height:32px;border:2.5px solid var(--ink);border-radius:4px 4px 9px 9px;background:rgba(255,255,255,.45);cursor:pointer;position:relative;overflow:hidden;padding:0}
+.gl:after{content:'';position:absolute;left:0;right:0;bottom:0;height:0;background:var(--cream);transition:height .25s}
+.gl.on:after{height:78%}
+.timer{font-size:40px;line-height:1;margin:2px 0 8px}
+.btns{display:flex;gap:8px}
+.btn{flex:1;border:2.5px solid var(--ink);border-radius:99px;padding:8px 0;font:inherit;font-weight:700;font-size:12px;letter-spacing:.12em;cursor:pointer;background:var(--cream);color:var(--ink)}
+.btn.go{background:var(--ink);color:var(--yellow)}
+.quote{text-align:center;margin-top:14px;font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--txt)}
+.quote span{color:var(--pink)}
+@media (max-width:520px){
+  body{padding:8px 4px 12px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .clock{font-size:44px}
+  .stick i{width:24px;height:28px;font-size:12px}
+  .card{padding:11px 12px}
+  .bar{grid-template-columns:40px 1fr 34px}
+}
+@media (max-width:360px){.stick{display:none}.clock{font-size:38px}.card{padding:10px 10px}.hero{transform:none}}
+</style></head><body>
+<div class="card hero">
+  <div class="row">
+    <div>
+      <div class="day" id="wd">SUNDAY</div>
+      <div class="hi"><span id="greet">Hello</span>, <span id="name" contenteditable="true" spellcheck="false"></span></div>
+    </div>
+    <div class="stick" aria-hidden="true"><i style="background:var(--pink);transform:rotate(-6deg)">T</i><i style="background:var(--yellow);transform:rotate(4deg)">O</i><i style="background:var(--blue);transform:rotate(-3deg)">D</i><i style="background:var(--lime);transform:rotate(5deg)">A</i><i style="background:var(--orange);transform:rotate(-5deg)">Y</i></div>
+  </div>
+  <div class="clock disp" id="clk" title="Tap to switch 12h / 24h"><span id="hm">9:41</span><small id="ap">AM</small></div>
+  <div class="date" id="dt">DEC 6 · 2026</div>
+  <div class="bars">
+    <div class="bar"><span>DAY</span><div class="track"><div class="fill" id="bd"></div></div><span class="v" id="vd">0%</span></div>
+    <div class="bar"><span>WEEK</span><div class="track"><div class="fill" id="bw"></div></div><span class="v" id="vw">0%</span></div>
+    <div class="bar"><span>YEAR</span><div class="track"><div class="fill" id="by"></div></div><span class="v" id="vy">0%</span></div>
+  </div>
+</div>
+<div class="grid">
+  <div class="card intent full"><div class="tag">Intention <b>01</b></div><input class="t" id="intent" placeholder="Today I want to feel..."></div>
+  <div class="card top3 full"><div class="tag">Top 3 <b id="tc">0/3</b></div><div id="todos"></div></div>
+  <div class="card water"><div class="tag">Water <b id="wc">0/8</b></div><div class="glasses" id="gls"></div></div>
+  <div class="card focus"><div class="tag">Focus <b>25 min</b></div><div class="timer disp" id="tm">25:00</div>
+    <div class="btns"><button class="btn go" id="go">START</button><button class="btn" id="rs">RESET</button></div></div>
+</div>
+<div class="quote">SMALL STEPS, <span>EVERY DAY</span> ✦</div>
+<script>
+(function(){
+var mem={};
+function get(k,d){try{var v=window.localStorage.getItem('mdp_'+k);return v===null?d:JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
+function set(k,v){mem[k]=v;try{window.localStorage.setItem('mdp_'+k,JSON.stringify(v))}catch(e){}}
+var now=new Date(),dayKey=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
+var st=get('day',null);if(!st||st.key!==dayKey){st={key:dayKey,intent:'',todos:[['',false],['',false],['',false]],water:0};set('day',st)}
+function save(){set('day',st)}
+var nm=document.getElementById('name');nm.textContent=get('name','');
+nm.addEventListener('input',function(){set('name',nm.textContent.trim())});
+nm.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();nm.blur()}});
+var it=document.getElementById('intent');it.value=st.intent;it.addEventListener('input',function(){st.intent=it.value;save()});
+var ph=['Most important thing','Second','Third'],box=document.getElementById('todos');
+function rTodos(){box.innerHTML='';var n=0;st.todos.forEach(function(t,i){if(t[1])n++;var r=document.createElement('div');r.className='todo'+(t[1]?' done':'');
+ var c=document.createElement('button');c.className='chk'+(t[1]?' on':'');c.textContent=t[1]?'✓':'';c.setAttribute('aria-label','done');
+ c.onclick=function(){t[1]=!t[1];save();rTodos()};
+ var inp=document.createElement('input');inp.className='t';inp.placeholder=ph[i];inp.value=t[0];inp.oninput=function(){t[0]=inp.value;save()};
+ r.appendChild(c);r.appendChild(inp);box.appendChild(r)});document.getElementById('tc').textContent=n+'/3'}
+rTodos();
+var g=document.getElementById('gls');
+function rW(){g.innerHTML='';for(var i=0;i<8;i++){(function(i){var b=document.createElement('button');b.className='gl'+(i<st.water?' on':'');b.setAttribute('aria-label','glass '+(i+1));
+ b.onclick=function(){st.water=(st.water===i+1)?i:i+1;save();rW()};g.appendChild(b)})(i)}document.getElementById('wc').textContent=st.water+'/8'}
+rW();
+var D=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'],M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function pct(id,v,p){document.getElementById(id).style.width=Math.max(2,p)+'%';document.getElementById(v).textContent=Math.floor(p)+'%'}
+function tick(){var d=new Date(),h=d.getHours(),m=d.getMinutes();
+ document.getElementById('wd').textContent=D[d.getDay()];
+ document.getElementById('greet').textContent=h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+ var h24=get('h24',false);document.getElementById('hm').textContent=(h24?(h<10?'0':'')+h:((h%12)||12))+':'+(m<10?'0':'')+m;document.getElementById('ap').textContent=h24?'':(h<12?'AM':'PM');
+ document.getElementById('dt').textContent=M[d.getMonth()]+' '+d.getDate()+' · '+d.getFullYear();
+ var sod=new Date(d.getFullYear(),d.getMonth(),d.getDate()),dp=(d-sod)/864e5*100;
+ var wp=(d.getDay()+dp/100)/7*100;var soy=new Date(d.getFullYear(),0,1),eoy=new Date(d.getFullYear()+1,0,1),yp=(d-soy)/(eoy-soy)*100;
+ pct('bd','vd',dp);pct('bw','vw',wp);pct('by','vy',yp);
+ var k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(k!==st.key){location.reload()}}
+tick();setInterval(tick,15000);
+document.getElementById('clk').onclick=function(){set('h24',!get('h24',false));tick()};
+var left=25*60,run=null,tm=document.getElementById('tm'),go=document.getElementById('go');
+function show(){tm.textContent=Math.floor(left/60)+':'+('0'+left%60).slice(-2)}
+go.onclick=function(){if(run){clearInterval(run);run=null;go.textContent='START';return}
+ run=setInterval(function(){left--;show();if(left<=0){clearInterval(run);run=null;go.textContent='DONE ✦';left=25*60}},1000);go.textContent='PAUSE'};
+document.getElementById('rs').onclick=function(){clearInterval(run);run=null;left=25*60;show();go.textContent='START'};
+})();
+</script>
+</body></html>
