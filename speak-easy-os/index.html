@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Speak Easy OS · Study Booth</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--ink:#141317;--card:#1D1B22;--line:#2A2830;--mute:#8E899A;--cream:#FFF6E8;--pink:#F0A8EE;--yellow:#FFE04B;--green:#19C37D;--orange:#FF7A1A;--red:#FF4B3E;--sky:#3CC8FF;--cobalt:#3557FF;--lilac:#B8A4FF}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--ink);color:var(--cream);font-family:'Figtree',system-ui,sans-serif;min-height:100%}
+body{padding:14px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.logo{font-family:'Bagel Fat One',sans-serif;font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:26px;height:26px;border-radius:50% 50% 50% 8px;background:var(--pink);display:grid;place-items:center;color:var(--ink);font-family:'Figtree';font-weight:800;font-size:13px}
+.date{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--mute);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:12px}
+.panel{background:var(--card);border-radius:22px;padding:16px;position:relative;overflow:hidden}
+.lbl{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2.2px;color:var(--mute);text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.langs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.lang{font-weight:700;font-size:14px;padding:6px 12px 7px;border-radius:999px;background:var(--line);color:var(--cream);display:flex;align-items:center;gap:6px}
+.lang.on{background:var(--c);color:var(--ink)}
+.lang .x{display:none;opacity:.6;font-size:12px}
+.edit .lang .x{display:inline}
+.lang.add{background:transparent;border:2px dashed var(--line);color:var(--mute);padding:4px 11px 5px}
+.addbox{display:none;gap:6px;margin:-6px 0 12px}
+.addbox.show{display:flex}
+.addbox input{flex:1;min-width:0;background:var(--ink);border:2px solid var(--line);border-radius:12px;padding:7px 10px;font-size:14px;outline:none}
+.addbox input:focus{border-color:var(--pink)}
+.btn{font-weight:800;font-size:14px;border-radius:999px;padding:9px 16px 10px;background:var(--cream);color:var(--ink)}
+.modes{display:flex;background:var(--ink);border-radius:999px;padding:4px;gap:2px;margin-bottom:6px}
+.mode{flex:1;font-weight:700;font-size:13px;padding:7px 4px 8px;border-radius:999px;color:var(--mute)}
+.mode.on{background:var(--line);color:var(--cream)}
+.clock{font-family:'Bagel Fat One',sans-serif;font-size:clamp(64px,13vw,104px);line-height:1;letter-spacing:-1px;text-align:center;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.clock .s{color:var(--mute)}
+.state{text-align:center;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--mute);margin-bottom:14px;text-transform:uppercase}
+.state b{color:var(--c,var(--pink));font-weight:500}
+.ctrls{display:flex;gap:8px;justify-content:center}
+.go{font-weight:800;font-size:17px;padding:13px 0 14px;border-radius:999px;background:var(--c,var(--pink));color:var(--ink);flex:1;max-width:220px}
+.sq{width:50px;height:50px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:18px}
+.sq:active,.go:active,.btn:active{transform:scale(.96)}
+.deco{position:absolute;right:0;bottom:0;width:260px;height:174px;pointer-events:none;opacity:.9}
+.panel>*:not(.deco){position:relative}
+.save{position:absolute;right:16px;top:16px}
+.ring{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ring svg{flex:none}
+.big{font-family:'Bagel Fat One';font-size:34px;line-height:1}
+.small{font-size:13px;color:var(--mute);margin-top:4px}
+.small input{width:44px;background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:2px 5px;text-align:center;font-size:13px;color:var(--cream)}
+.streak{display:flex;gap:5px;margin:2px 0 12px}
+.streak i{flex:1;height:30px;border-radius:9px;background:var(--line);display:grid;place-items:end center;font-style:normal;font-family:'DM Mono';font-size:9.5px;color:var(--mute);padding-bottom:3px}
+.streak i.on{background:var(--green);color:var(--ink)}
+.streak i.now{outline:2px solid var(--cream);outline-offset:2px}
+.log{list-style:none;display:flex;flex-direction:column;gap:6px;max-height:112px;overflow:auto}
+.log li{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;background:var(--ink);border-radius:12px;padding:7px 10px}
+.log li span{display:flex;align-items:center;gap:7px}
+.log li em{font-style:normal;font-family:'DM Mono';font-size:12px;color:var(--mute)}
+.pill{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.empty{font-size:13px;color:var(--mute);padding:6px 2px}
+.music{grid-column:1/-1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{font-weight:700;font-size:13px;padding:6px 12px 7px;border-radius:999px;background:var(--line);color:var(--cream)}
+.tab.on{background:var(--green);color:var(--ink)}
+.sp{border-radius:14px;overflow:hidden;background:#282828;height:152px}
+.sp iframe{border:0;width:100%;height:152px;display:block}
+.paste{display:none;gap:6px;margin-bottom:10px}
+.paste.show{display:flex}
+.paste input{flex:1;min-width:0;background:var(--ink);border:2px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13px;outline:none}
+.hint{font-size:11.5px;color:var(--mute);margin-top:8px}
+.foot{display:flex;justify-content:space-between;margin-top:10px;font-family:'DM Mono';font-size:10.5px;letter-spacing:1.6px;color:#5B5764;text-transform:uppercase}
+.edit-t{font-family:'DM Mono';font-size:10.5px;letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
+@media (max-width:620px){.deco{display:none}.grid{grid-template-columns:1fr}body{padding:10px}.panel{padding:14px}}
+</style></head><body>
+<div class="top"><div class="logo"><span class="dot">Aa</span>Study Booth</div><div class="date" id="date"></div></div>
+<div class="grid">
+ <section class="panel" id="timerP"><svg class="deco" viewBox="0 0 300 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="9"><path d="M250 30q20 -18 34 4t30 2" stroke="#2A2830"/><path d="M215 170q-10 -30 18 -36t22 -30" stroke="#2A2830"/><circle cx="282" cy="120" r="12" stroke="#2A2830"/><path d="M262 78q12 10 24 0" stroke="#F0A8EE"/><circle cx="240" cy="58" r="5" fill="#FFE04B" stroke="none"/><path d="M20 180q14 -16 30 0t30 0" stroke="#2A2830"/></g></svg>
+  <div class="lbl"><span>Studying</span><button class="edit-t" id="editL">Edit</button></div>
+  <div class="langs" id="langs"></div>
+  <div class="addbox" id="addbox"><input id="newL" maxlength="14" placeholder="e.g. Italian 🇮🇹"><button class="btn" id="addOk">Add</button></div>
+  <div class="modes" id="modes">
+   <button class="mode on" data-m="0">Stopwatch</button><button class="mode" data-m="25">Focus 25</button><button class="mode" data-m="50">Deep 50</button>
+  </div>
+  <div class="clock" id="clock">00:00<span class="s">:00</span></div>
+  <div class="state" id="state">Ready · <b>Spanish</b></div>
+  <div class="ctrls">
+   <button class="sq" id="reset" title="Reset">↺</button>
+   <button class="go" id="go">Start</button>
+   <button class="sq" id="log" title="Save session to today">✓</button>
+  </div>
+ </section>
+ <section class="panel">
+  <div class="lbl"><span>Today</span><span id="goalT"></span></div>
+  <div class="ring">
+   <svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="35" fill="none" stroke="#2A2830" stroke-width="12"/><circle id="arc" cx="43" cy="43" r="35" fill="none" stroke="#FFE04B" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 999" transform="rotate(-90 43 43)"/></svg>
+   <div><div class="big" id="mins">0 min</div><div class="small">of <input id="goal" type="number" min="5" max="600" value="30"> min goal</div></div>
+  </div>
+  <div class="lbl" style="margin-bottom:7px"><span>This week</span><span id="streakN"></span></div>
+  <div class="streak" id="week"></div>
+  <ul class="log" id="list"></ul>
+ </section>
+ <section class="panel music">
+  <div class="lbl"><span>Study soundtrack</span><span>Spotify</span></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="paste" id="paste"><input id="pl" placeholder="Paste a Spotify playlist, album or podcast link"><button class="btn" id="plOk">Play</button></div>
+  <div class="sp" id="sp"></div>
+ </section>
+</div>
+<div class="foot"><span>Speak Easy OS</span><span>SolveKitStore</span></div>
+<script>
+const $=s=>document.querySelector(s),K='seos_booth_v1';
+const COLORS=['#F0A8EE','#19C37D','#3CC8FF','#FFE04B','#FF7A1A','#B8A4FF','#FF4B3E'];
+const PRESETS=[ // label, spotify path
+ ['Lo-fi focus','playlist/37i9dQZF1DWWQRwui0ExPn'],
+ ['Latin hits','playlist/37i9dQZF1DX10zKzsJ2jva'],
+ ['French classics','playlist/37i9dQZF1DWTIykNHRogOx'],
+ ['K-pop','playlist/37i9dQZF1DX9tPFwDMOaN1'],
+ ['J-pop','playlist/37i9dQZF1DXafb0IuPwJyF'],
+];
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=Object.assign({langs:['Spanish','Japanese','French'],cur:0,goal:30,log:{},music:0,custom:''},S||{});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const dkey=d=>d.toISOString().slice(0,10);
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return dkey(d)};
+const col=i=>COLORS[i%COLORS.length];
+// ---- languages
+let editing=false;
+function drawLangs(){const w=$('#langs');w.innerHTML='';w.classList.toggle('edit',editing);
+ S.langs.forEach((l,i)=>{const b=document.createElement('button');b.className='lang'+(i===S.cur?' on':'');b.style.setProperty('--c',col(i));
+  b.innerHTML=`${l}<span class="x">✕</span>`;b.onclick=()=>{if(editing){if(S.langs.length>1){S.langs.splice(i,1);if(S.cur>=S.langs.length)S.cur=0}}else S.cur=i;save();drawLangs();paint()};w.appendChild(b)});
+ const a=document.createElement('button');a.className='lang add';a.textContent='+ add';a.onclick=()=>{$('#addbox').classList.toggle('show');$('#newL').focus()};w.appendChild(a);
+ document.documentElement.style.setProperty('--c',col(S.cur));}
+$('#editL').onclick=()=>{editing=!editing;$('#editL').textContent=editing?'Done':'Edit';drawLangs()};
+function addL(){const v=$('#newL').value.trim();if(!v)return;S.langs.push(v);S.cur=S.langs.length-1;$('#newL').value='';$('#addbox').classList.remove('show');save();drawLangs();paint()}
+$('#addOk').onclick=addL;$('#newL').onkeydown=e=>{if(e.key==='Enter')addL()};
+// ---- timer
+let mode=0,run=false,t0=0,acc=0;
+const el=()=>acc+(run?Date.now()-t0:0);
+function fmt(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60,ss=s%60,p=n=>String(n).padStart(2,'0');
+ return h?`${p(h)}:${p(m)}<span class="s">:${p(ss)}</span>`:`${p(m)}<span class="s">:${p(ss)}</span>`}
+function tick(){const e=el();let shown=mode?mode*60000-e:e;
+ if(mode&&shown<=0&&run){acc=mode*60000;run=false;shown=0;done()}
+ $('#clock').innerHTML=fmt(shown);
+ const st=run?'Studying':(e>0?'Paused':'Ready');$('#state').innerHTML=`${st} · <b>${S.langs[S.cur]||''}</b>`;
+ $('#go').textContent=run?'Pause':(e>0?'Resume':'Start');}
+function done(){logIt();try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.2);o.start();o.stop(a.currentTime+1.2)}catch(e){}}
+$('#go').onclick=()=>{if(run){acc+=Date.now()-t0;run=false}else{t0=Date.now();run=true}tick()};
+$('#reset').onclick=()=>{run=false;acc=0;tick()};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=+b.dataset.m;run=false;acc=0;tick()});
+function logIt(){const m=Math.round(el()/60000);if(m<1){flash();return}
+ const d=today();(S.log[d]=S.log[d]||[]).push({l:S.langs[S.cur],c:S.cur,m,t:new Date().toTimeString().slice(0,5)});run=false;acc=0;save();tick();paint()}
+function flash(){$('#state').innerHTML='Study at least <b>1 min</b> to save';}
+$('#log').onclick=logIt;
+// ---- today panel
+$('#goal').value=S.goal;$('#goal').onchange=e=>{S.goal=Math.max(5,+e.target.value||30);save();paint()};
+function paint(){const L=S.log[today()]||[],tot=L.reduce((a,b)=>a+b.m,0),p=Math.min(1,tot/S.goal);
+ $('#mins').textContent=tot+' min';$('#arc').setAttribute('stroke-dasharray',`${(p*220).toFixed(1)} 999`);$('#arc').setAttribute('stroke',p>=1?'#19C37D':'#FFE04B');
+ $('#goalT').textContent=p>=1?'Goal hit ✓':Math.round(p*100)+'%';
+ const ul=$('#list');ul.innerHTML=L.length?'':'<div class="empty">Finish a session and tap ✓ to log it here.</div>';
+ L.slice().reverse().forEach(x=>{const li=document.createElement('li');li.innerHTML=`<span><i class="pill" style="--c:${col(S.langs.indexOf(x.l)>=0?S.langs.indexOf(x.l):x.c)}"></i>${x.l}</span><em>${x.m} min · ${x.t}</em>`;ul.appendChild(li)});
+ // week strip Mon..Sun
+ const now=new Date(),dow=(now.getDay()+6)%7,wk=$('#week');wk.innerHTML='';
+ for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-dow+i);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());const k=dkey(d),has=(S.log[k]||[]).length;
+  const e=document.createElement('i');e.className=(has?'on':'')+(i===dow?' now':'');e.textContent='MTWTFSS'[i];wk.appendChild(e)}
+ let n=0;for(let i=0;i<400;i++){const d=new Date();d.setDate(d.getDate()-i);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());if((S.log[dkey(d)]||[]).length)n++;else if(i>0)break}
+ $('#streakN').textContent=n?`🔥 ${n}-day streak`:'';}
+// ---- music
+function drawTabs(){const w=$('#tabs');w.innerHTML='';
+ PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.className='tab'+(S.music===i?' on':'');b.textContent=p[0];b.onclick=()=>{S.music=i;save();drawTabs();player()};w.appendChild(b)});
+ const b=document.createElement('button');b.className='tab'+(S.music===-1?' on':'');b.textContent='＋ My playlist';b.onclick=()=>{$('#paste').classList.toggle('show');$('#pl').value=S.custom?'https://open.spotify.com/'+S.custom:''};w.appendChild(b)}
+function parse(u){const m=String(u).match(/(playlist|album|track|show|episode|artist)[\/:]([A-Za-z0-9]{10,})/);return m?m[1]+'/'+m[2]:''}
+$('#plOk').onclick=()=>{const p=parse($('#pl').value);if(!p){$('#pl').value='';$('#pl').placeholder='That link doesn’t look like Spotify — try again';return}S.custom=p;S.music=-1;save();$('#paste').classList.remove('show');drawTabs();player()};
+let lastSrc='';
+function player(){const path=S.music===-1&&S.custom?S.custom:PRESETS[Math.max(0,S.music)][1],src=`https://open.spotify.com/embed/${path}?utm_source=generator&theme=0`;
+ if(src===lastSrc)return;lastSrc=src;
+ if(new URLSearchParams(location.search).has('mock')){$('#sp').innerHTML='<div id="mock"></div>';return}
+ $('#sp').innerHTML=`<iframe src="${src}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`}
+// ---- boot
+$('#date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+drawLangs();tick();paint();drawTabs();player();setInterval(tick,250);
+</script>
+</body></html>
